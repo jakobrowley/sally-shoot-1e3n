@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ff4fa3">
 <title>Sally on set</title>
-<meta name="claude:search" content="A phone checklist for filming a short teen-movie style video, shot by shot. The reference cut plays at the top; each of the 41 shots has its frame, camera notes and a check box, and tapping Play shot jumps the video to that shot. Pink and butter yellow, like an early-2000s movie title card.">
+<meta name="claude:search" content="A phone checklist (three switchable modes: video, shot list, storyboard, plus a Rida section) for filming a short teen-movie style video, shot by shot. The reference cut plays at the top; each of the 41 shots has its frame, camera notes and a check box, and tapping Play shot jumps the video to that shot. Pink and butter yellow, like an early-2000s movie title card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Bagel Fat One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
-.top{position:sticky;top:0;z-index:5;background:#000;padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:var(--mh,0px);z-index:5;background:#000}
 video{display:block;width:100%;max-height:42vh;aspect-ratio:4/3;background:#000;margin:auto}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--pink);color:#fff;font-weight:700;font-size:15px}
 .bar .now{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -35,7 +35,7 @@ main{max-width:760px;margin:auto;padding:0 12px calc(60px + env(safe-area-inset-
 .off{margin:0;padding:6px 16px 0;max-width:760px;margin:auto;font-size:12px;color:var(--soft)}
 h2{font-size:26px;margin:26px 4px 2px}
 .where{margin:0 4px 10px;color:var(--soft);font-size:14px}
-.shot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;margin:10px 0;scroll-margin-top:calc(42vh + 60px + env(safe-area-inset-top))}
+.shot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;margin:10px 0;scroll-margin-top:calc(42vh + 60px + var(--mh,0px))}
 .shot.on{border-color:var(--pink);box-shadow:0 0 0 3px #ff4fa333}
 .shot.ok{background:var(--done)}
 .shot.ok .ttl{text-decoration:line-through;text-decoration-color:var(--pink)}
@@ -58,9 +58,64 @@ button:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
 .reset{display:block;margin:30px auto 0;background:none;border:0;color:var(--soft);text-decoration:underline;font:14px Rubik,sans-serif;min-height:44px}
 .shot.hide,.sec.hide{display:none}
 @media(max-width:420px){.shot{grid-template-columns:96px minmax(0,1fr)}.shot img{width:96px}}
+
+.modes{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.pills{display:flex;gap:6px;max-width:760px;margin:auto}
+.pills button{flex:1;min-height:46px;padding:0 4px;border-radius:23px;border:2px solid var(--pink);background:transparent;color:var(--ink);font:700 14px Rubik,sans-serif}
+.pills button[aria-pressed=true]{background:var(--pink);color:#fff}
+.pills button.rd[aria-pressed=false]{border-color:#7a96c9}
+.pills button.rd[aria-pressed=true]{background:#5b7fc4;border-color:#5b7fc4}
+.prog{display:flex;align-items:center;gap:10px;max-width:760px;margin:6px auto 0;font-weight:700;font-size:14px}
+.prog .meter{flex:1;width:auto;background:var(--line)}.prog .meter i{background:var(--pink)}
+body[data-mode=video] .prog{display:none}
+.view[hidden]{display:none}
+.vh{max-width:760px;margin:auto;padding:16px 16px 0}.vh h1{font-size:34px;color:var(--pink)}.vh p{margin:6px 0 0;color:var(--soft)}
+.fl{margin:14px 4px 4px}
+.fl h2{margin:22px 0 6px;font-size:24px}
+.pr{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;color:var(--ink);font:15px/1.35 Rubik,sans-serif;min-height:48px}
+.pr[aria-pressed=true]{background:var(--done);text-decoration:line-through;text-decoration-color:var(--pink)}
+.bx{flex:none;width:26px;height:26px;border:3px solid var(--pink);border-radius:7px;display:grid;place-items:center;color:#fff;font-size:17px;line-height:1}
+[aria-pressed=true]>.bx{background:#5bbf6a;border-color:#5bbf6a}
+.cast{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:15px}
+.ls,.sb,.rc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}
+.ls.ok,.sb.ok,.rc.ok{background:var(--done)}
+.ls.ok .ttl,.sb.ok .ttl,.rc.ok .ttl{text-decoration:line-through;text-decoration-color:var(--pink)}
+.ls .hd{align-items:center}
+.tick{flex:none;min-width:84px;min-height:48px;border-radius:12px;border:2px solid var(--pink);background:var(--pink);color:#fff;font:700 15px Rubik,sans-serif}
+.ok .tick{background:#5bbf6a;border-color:#5bbf6a}
+.rb{display:inline-block;font:700 12px Rubik,sans-serif;padding:2px 9px;border-radius:10px;background:#5b7fc4;color:#fff}
+.dlg{margin:8px 0}
+.ln{font-size:17px;line-height:1.35;padding:7px 10px;border-radius:10px;margin:5px 0;border-left:5px solid var(--pink);background:light-dark(#fff0f7,#3a2040)}
+.ln b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.ln.rd{border-left-color:#5b7fc4;background:light-dark(#eef3fc,#22304a)}.ln.rd b{color:#5b7fc4}
+.sbimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#fff;border:2px solid var(--line)}
+.seg2{display:flex;gap:6px;margin:12px 0 0}
+.seg2 button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--pink);background:transparent;color:var(--ink);font:700 15px Rubik,sans-serif}
+.seg2 button[aria-pressed=true]{background:var(--butter);color:#2a1330}
+.sb .hd{margin-top:10px;align-items:center}
+.rh{background:var(--card);border:3px solid #5b7fc4;border-radius:16px;padding:14px;margin:14px 0}
+.rh h2{margin:0 0 6px;font-size:26px;color:#5b7fc4}
+.rh dl{margin:0}.rh dt{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5b7fc4;margin-top:8px}.rh dd{margin:2px 0 0;font-size:15px}
+.rc{border-color:#5b7fc4;border-width:3px}
+.rc img.th{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:8px 0}
+.rc .big{font:400 28px/1.15 "Bagel Fat One",Rubik,sans-serif;margin:10px 0;color:var(--ink)}
+.rc .cue{font-size:15px}.rc .cue small{display:block;color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rc .rrow{display:flex;gap:8px;margin-top:10px}.rc .rrow button{flex:1;min-height:48px;border-radius:12px;font:700 15px Rubik,sans-serif;border:2px solid var(--pink)}
+.rc .rrow .tick{flex:1}
+.it.hide{display:none}
 </style>
 </head>
-<body>
+<body data-mode="video">
+<nav class="modes" id="modes" aria-label="Mode">
+  <div class="pills" id="pills">
+    <button data-m="video" aria-pressed="true">Video</button>
+    <button data-m="list" aria-pressed="false">Shot list</button>
+    <button data-m="sb" aria-pressed="false">Storyboard</button>
+    <button data-m="rida" class="rd" aria-pressed="false">Rida</button>
+  </div>
+  <div class="prog"><span class="cnt2">0/41</span><span class="meter"><i class="mt2" style="width:0"></i></span></div>
+</nav>
+<div class="view" id="view-video" data-view="video">
 <div class="top">
   <video id="v" src="video.mp4" controls playsinline preload="metadata"></video>
   <div class="bar"><span class="now" id="now">Reference cut · tap Play shot on any card</span><span id="cnt">0/41</span><span class="meter"><i id="mt" style="width:0"></i></span></div>
@@ -70,7 +125,7 @@ button:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
   <p>On-set checklist in story order. The numbers match the printed shot list and storyboards. Tick a shot when you have a good take.</p>
   <p class="off" id="off" role="status">Saving for offline…</p>
 </header>
-<div class="filters" id="f">
+<div class="filters">
   <button data-f="all" aria-pressed="true">All 41</button>
   <button data-f="todo" aria-pressed="false">Still to shoot</button>
   <button data-f="B" aria-pressed="false">Before makeup</button>
@@ -78,51 +133,136 @@ button:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
   <button data-f="A" aria-pressed="false">After makeup</button>
 </div>
 <main id="list"><p>Loading shots…</p></main>
+</div>
+<div class="view" id="view-list" data-view="list" hidden>
+  <div class="vh"><h1>Shot list</h1><p>Same numbers and order as the printed list. Ticks are shared with every mode.</p></div>
+  <div class="filters"></div>
+  <main id="lmain"></main>
+</div>
+<div class="view" id="view-sb" data-view="sb" hidden>
+  <div class="vh"><h1>Storyboard</h1><p>One frame per shot. Copy the angle.</p>
+    <div class="seg2" id="seg"><button data-sv="photo" aria-pressed="true">Photos</button><button data-sv="draw" aria-pressed="false">Drawings</button></div></div>
+  <div class="filters"></div>
+  <main id="smain"></main>
+</div>
+<div class="view" id="view-rida" data-view="rida" hidden>
+  <main id="rmain"></main>
+</div>
 <script>
 {
-const KEY='sally-onset-checks-v1';
-let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const KEY='sally-onset-checks-v1',PKEY='sally-onset-prep-v1',MKEY='sally-onset-mode-v1',SKEY='sally-onset-sbview-v1';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+const st=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let done=ld(KEY),prep=ld(PKEY);
+const save=()=>st(KEY,JSON.stringify(done)),savePrep=()=>st(PKEY,JSON.stringify(prep));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FILM={B:'Film BEFORE makeup',D:'Film DURING makeup',A:'Film AFTER makeup'};
 const v=document.getElementById('v'),list=document.getElementById('list');
-let shots=[],stopAt=null,filter='all';
+let shots=[],prepData=null,stopAt=null,filter='all',mode='video',sbv='photo';
+try{sbv=localStorage.getItem(SKEY)==='draw'?'draw':'photo'}catch(e){}
 const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');return m+':'+s};
-function render(scenes){
+const dlg=s=>s.dlg?`<div class="dlg">${s.dlg.map(l=>`<div class="ln ${l.w==='Rida'?'rd':''}"><b>${esc(l.w)}</b>“${esc(l.t)}”</div>`).join('')}</div>`:'';
+const rb=s=>s.r?'<span class="rb">RIDA</span>':'';
+const must=s=>`<span class="tag ${s.m?'m':''}">${s.m?'MUST':'NICE'}</span>`;
+const tick=n=>`<button class="tick" data-c="${n}" aria-pressed="false">Got it</button>`;
+function renderVideo(scenes){
   list.innerHTML=scenes.map(sc=>{
     const ss=shots.filter(s=>s.sc===sc.n);if(!ss.length)return'';
     return `<section class="sec" data-sc="${sc.n}"><h2>${esc(sc.n)} · ${esc(sc.t)}</h2><p class="where">${esc(sc.w)}</p>`+
-    ss.map(s=>`<article class="shot" id="s${s.n}" data-n="${s.n}" data-f="${s.f}">
+    ss.map(s=>`<article class="shot it" id="s${s.n}" data-n="${s.n}" data-f="${s.f}">
       <img src="t/${esc(s.k)}.jpg" alt="Frame for shot ${s.n}" loading="lazy">
       <div><div class="hd"><span class="num">${s.n}</span><span class="ttl">${esc(s.t)}</span></div>
-      <div class="tags">${s.m?'<span class="tag m">MUST</span>':''}<span class="tag">${FILM[s.f]||''}</span>${s.lock?'<span class="tag">Lock the tripod</span>':''}<span class="tag">${fmt(s.time)} in cut</span></div>
-      <div class="cam">${esc(s.cam)}</div><div class="act">${esc(s.act)}</div>${s.look?`<div class="look"><b>Look</b> ${esc(s.look)}</div>`:''}</div>
+      <div class="tags">${rb(s)}${s.m?'<span class="tag m">MUST</span>':''}<span class="tag">${FILM[s.f]||''}</span>${s.lock?'<span class="tag">Lock the tripod</span>':''}<span class="tag">${fmt(s.time)} in cut</span></div>
+      <div class="cam">${esc(s.cam)}</div><div class="act">${esc(s.act)}</div>${dlg(s)}${s.look?`<div class="look"><b>Look</b> ${esc(s.look)}</div>`:''}</div>
       <div class="row"><button class="play" data-p="${s.n}">▶ Play shot</button><button class="chk" data-c="${s.n}" aria-pressed="false">Got it</button></div>
     </article>`).join('')+'</section>'}).join('')+'<button class="reset" id="rs">Clear all ticks</button>';
-  paint();
+}
+const prRow=(id,t)=>`<button class="pr" data-pc="${id}" aria-pressed="false"><span class="bx"></span><span>${t}</span></button>`;
+function renderList(scenes){
+  const p=prepData;
+  document.getElementById('lmain').innerHTML=
+   `<div class="fl"><h2>Before you roll</h2>${p.before.map((t,i)=>prRow('b'+i,esc(t))).join('')}<h2>Props</h2>${p.props.map((t,i)=>prRow('p'+i,esc(t))).join('')}<h2>Cast</h2><div class="cast">${p.cast.map(c=>`<div><b>${esc(c.n)}</b>: ${esc(c.r)}</div>`).join('')}</div></div>`+
+   scenes.map(sc=>{const ss=shots.filter(s=>s.sc===sc.n);if(!ss.length)return'';
+    return `<section class="sec"><h2 style="margin:26px 4px 2px">${esc(sc.n)} · ${esc(sc.t)}</h2><p class="where">${esc(sc.w)}</p>`+ss.map(s=>`<article class="ls it" data-n="${s.n}" data-f="${s.f}">
+      <div class="hd"><span class="num">${s.n}</span><span class="ttl">${esc(s.t)}</span>${tick(s.n)}</div>
+      <div class="tags">${rb(s)}${must(s)}<span class="tag">${FILM[s.f]||''}</span>${s.lock?'<span class="tag">Locked cam</span>':''}${s.nw?'<span class="tag">NEW</span>':''}</div>
+      <div class="cam">${esc(s.cam)}</div><div class="act">${esc(s.act)}</div>${dlg(s)}<div class="look"><b>Look</b> ${esc(s.look)}</div></article>`).join('')+'</section>'}).join('')+
+   `<div class="fl"><h2>Wrap</h2><p class="where">Before you pack up</p>${p.wrap.map((w,i)=>prRow('w'+i,`<b>${esc(w.b)}</b> ${esc(w.t)}`)).join('')}</div>`;
+}
+const sbSrc=s=>sbv==='draw'?'d/'+s.d+'.svg':'f/'+s.k+'.jpg';
+function renderSb(scenes){
+  document.getElementById('smain').innerHTML=scenes.map(sc=>{const ss=shots.filter(s=>s.sc===sc.n);if(!ss.length)return'';
+   return `<section class="sec"><h2 style="margin:26px 4px 2px">${esc(sc.n)} · ${esc(sc.t)}</h2>`+ss.map(s=>`<article class="sb it" data-n="${s.n}" data-f="${s.f}">
+    <img class="sbimg" data-i="${s.n}" src="${sbSrc(s)}" alt="Shot ${s.n}: ${esc(s.t)}" loading="lazy">
+    <div class="hd"><span class="num">${s.n}</span><span class="ttl">${esc(s.t)}</span>${tick(s.n)}</div>
+    <div class="tags">${rb(s)}${must(s)}</div><div class="cam">${esc(s.cam)}</div>${dlg(s)}</article>`).join('')+'</section>'}).join('');
+  paintSeg();
+}
+function paintSeg(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sv===sbv))}
+function renderRida(){
+  const rs=shots.filter(s=>s.r);
+  document.getElementById('rmain').innerHTML=`<div class="vh"><h1>Rida's shots</h1><p>All her scenes in one go. Film these together, no Raine needed.</p></div>
+  <div class="rh"><h2>Rida</h2><dl>
+   <dt>Look</dt><dd>Glam, sleek black hair · white baby tee</dd>
+   <dt>Location</dt><dd>Pink wall</dd>
+   <dt>Prop</dt><dd>Silver flip phone in her LEFT hand, held to her LEFT ear</dd>
+   <dt>Framing</dt><dd>Vertical, CENTRED, same height as Raine's half of the split. Match the eye line and frame height, and keep the same setup for both shots.</dd>
+   <dt>Off camera</dt><dd>Jakob or someone off camera reads Raine's lines to her. Record each line clean too (nobody talking over it).</dd>
+   <dt>When</dt><dd>${FILM.D}: Raine is not needed.</dd></dl></div>`+
+  rs.map(s=>{const i=s.dlg.findIndex(l=>l.w==='Rida'),mine=s.dlg.filter(l=>l.w==='Rida'),cue=s.dlg.slice(i+1).filter(l=>l.w!=='Rida');
+   return `<article class="rc it" data-n="${s.n}" data-f="${s.f}"><div class="hd"><span class="num">${s.n}</span><span class="ttl">${esc(s.t)}</span><span class="rb">RIDA</span></div>
+   <img class="th" src="t/${esc(s.k)}.jpg" alt="Frame for shot ${s.n}">
+   <div class="cam">${esc(s.cam)}</div><div class="act">${esc(s.act)}</div>
+   <div class="big">${mine.map(l=>'“'+esc(l.t)+'”').join('<br>')}</div>
+   <div class="cue"><small>Her cue: Raine's reply (read it to her off camera)</small>${cue.length?cue.map(l=>`<div class="ln"><b>${esc(l.w)}</b>“${esc(l.t)}”</div>`).join(''):'<i>No Raine line follows this one in the script. Hold the unimpressed look for a beat.</i>'}</div>
+   <div class="act"><b>Record the line clean too.</b></div>
+   <div class="rrow"><button class="play" data-p="${s.n}">▶ Play shot</button>${tick(s.n)}</div></article>`}).join('');
 }
 function paint(){
   let n=0;
-  shots.forEach(s=>{const el=document.getElementById('s'+s.n),ok=!!done[s.n];if(ok)n++;
-    el.classList.toggle('ok',ok);const b=el.querySelector('.chk');b.textContent=ok?'✓ Done':'Got it';b.setAttribute('aria-pressed',ok);
-    el.classList.toggle('hide',filter==='todo'?ok:(filter!=='all'&&s.f!==filter))});
-  document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('hide',!x.querySelector('.shot:not(.hide)')));
-  document.getElementById('cnt').textContent=n+'/'+shots.length;
-  document.getElementById('mt').style.width=(100*n/shots.length)+'%';
+  shots.forEach(s=>{const ok=!!done[s.n];if(ok)n++;
+    document.querySelectorAll('.it[data-n="'+s.n+'"]').forEach(el=>{
+      el.classList.toggle('ok',ok);
+      el.querySelectorAll('[data-c]').forEach(b=>{b.textContent=ok?'✓ Done':'Got it';b.setAttribute('aria-pressed',ok)});
+      if(!el.classList.contains('rc'))el.classList.toggle('hide',filter==='todo'?ok:(filter!=='all'&&s.f!==filter));
+    })});
+  document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('hide',!x.querySelector('.it:not(.hide)')));
+  document.querySelectorAll('[data-pc]').forEach(b=>{const ok=!!prep[b.dataset.pc];b.setAttribute('aria-pressed',ok);b.firstChild.textContent=ok?'✓':''});
+  const t=shots.length;
+  document.getElementById('cnt').textContent=n+'/'+t;
+  document.querySelector('.cnt2').textContent=n+'/'+t+' shots done';
+  document.getElementById('mt').style.width=document.querySelector('.mt2').style.width=(100*n/t)+'%';
 }
 function playShot(n){
+  if(mode!=='video')setMode('video',true);
   const i=shots.findIndex(s=>s.n===n),s=shots[i];
   stopAt=i+1<shots.length?shots[i+1].time-0.04:null;
   v.currentTime=s.time+0.02;v.play().catch(()=>{});
+  const el=document.getElementById('s'+n);if(el&&!el.classList.contains('hide'))el.scrollIntoView({block:'start'});
 }
-list.addEventListener('click',e=>{
-  const p=e.target.closest('[data-p]'),c=e.target.closest('[data-c]');
+document.body.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'),c=e.target.closest('[data-c]'),pc=e.target.closest('[data-pc]');
   if(p)playShot(+p.dataset.p);
   if(c){const n=c.dataset.c;done[n]?delete done[n]:done[n]=Date.now();save();paint()}
+  if(pc){const k=pc.dataset.pc;prep[k]?delete prep[k]:prep[k]=1;savePrep();paint()}
   if(e.target.id==='rs'){const b=e.target;if(b.dataset.sure){done={};save();paint();b.textContent='Clear all ticks';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='Tap again to clear every tick'}}
+  const f=e.target.closest('.filters button');
+  if(f){filter=f.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));paint()}
+  const sv=e.target.closest('[data-sv]');
+  if(sv){sbv=sv.dataset.sv;st(SKEY,sbv);paintSeg();document.querySelectorAll('.sbimg').forEach(im=>im.src=sbSrc(shots.find(s=>s.n==im.dataset.i)))}
+  const m=e.target.closest('[data-m]');if(m)setMode(m.dataset.m);
 });
-document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
-  document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
+const scrolls={};
+function setMH(){document.documentElement.style.setProperty('--mh',document.getElementById('modes').offsetHeight+'px')}
+function setMode(m,noRestore){
+  if(!['video','list','sb','rida'].includes(m))m='video';
+  if(m!==mode){scrolls[mode]=scrollY;if(mode==='video'){v.pause();stopAt=null}}
+  const was=mode;mode=m;st(MKEY,m);document.body.dataset.mode=m;
+  document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==m);
+  document.querySelectorAll('#pills button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  setMH();
+  if(was!==m&&!noRestore)scrollTo(0,scrolls[m]||0);
+}
 let cur=0;
 v.addEventListener('timeupdate',()=>{
   const t=v.currentTime;if(stopAt!=null&&t>=stopAt){v.pause();stopAt=null}
@@ -135,8 +275,15 @@ v.addEventListener('timeupdate',()=>{
 });
 v.addEventListener('seeking',()=>{if(stopAt!=null&&Math.abs(v.currentTime-stopAt)>6)stopAt=null});
 addEventListener('claude:export',e=>e.detail.setRows('#list',shots.map(s=>({'#':s.n,Shot:s.t,Camera:s.cam,Action:s.act,Look:s.look,When:FILM[s.f],Done:done[s.n]?'yes':''}))));
-fetch('shots.json').then(r=>r.json()).then(d=>{shots=d.shots;render(d.scenes)}).catch(()=>{list.innerHTML='<p>Could not load the shot list. Reload the page.</p>'});
+addEventListener('resize',setMH);
+const filt='<button data-f="all" aria-pressed="true">All 41</button><button data-f="todo" aria-pressed="false">Still to shoot</button><button data-f="B" aria-pressed="false">Before makeup</button><button data-f="D" aria-pressed="false">During makeup</button><button data-f="A" aria-pressed="false">After makeup</button>';
+document.querySelectorAll('#view-list .filters,#view-sb .filters').forEach(x=>x.innerHTML=filt);
+let m0='video';try{m0=localStorage.getItem(MKEY)||'video'}catch(e){}
+setMode(m0,true);
+fetch('shots.json').then(r=>r.json()).then(d=>{shots=d.shots;prepData=d.prep;renderVideo(d.scenes);renderList(d.scenes);renderSb(d.scenes);renderRida();paint();setMH()}).catch(()=>{list.innerHTML='<p>Could not load the shot list. Reload the page.</p>'});
 }
+</script>
+<script>
 {
 const off=document.getElementById('off');
 const check=()=>caches.match('video.mp4').then(r=>{if(r)off.textContent='Saved for offline ✓';return !!r}).catch(()=>false);
