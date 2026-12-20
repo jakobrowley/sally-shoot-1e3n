@@ -1,0 +1,15 @@
+{
+  "name": "A Very Sally Morning",
+  "short_name": "Sally Shoot",
+  "description": "On-set shot checklist for A Very Sally Morning",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#fff3f8",
+  "theme_color": "#ff4fa3",
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
